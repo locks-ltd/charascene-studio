@@ -1,0 +1,5 @@
+{
+  "name": "CharaScene Studio",
+  "description": "Transform anime characters into photorealistic humans or 2.5D art. Features include custom backgrounds, camera control, and scale correction using Gemini AI.",
+  "requestFramePermissions": []
+}

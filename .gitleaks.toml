@@ -1,0 +1,16 @@
+title = "Public source secret scanning"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "firebase-appcheck-debug-token"
+description = "Firebase App Check debug token"
+regex = '''FIREBASE_APPCHECK_DEBUG_TOKEN\s*=\s*\\?["']([a-fA-F0-9-]{36})'''
+secretGroup = 1
+keywords = ["FIREBASE_APPCHECK_DEBUG_TOKEN"]
+
+[[rules]]
+id = "private-prompt-history"
+description = "Private development prompt exports must not be distributed"
+path = '''(^|/)migrated_prompt_history/'''
