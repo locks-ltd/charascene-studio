@@ -38,10 +38,17 @@ jobs:
       - name: Smoke test Compose and Cloud Run port
         run: |
           docker compose up -d --build
-          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8080/ | grep -F '<title>CharaScene Studio</title>'
           docker compose run -d -e PORT=9090 -p 127.0.0.1:9090:9090 web
-          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:9090/ | grep -F '<title>CharaScene Studio</title>'
-          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:9090/package.json)" = 404
+          for port in 8080 9090; do
+            base="http://127.0.0.1:$port"
+            # Docker can accept and reset connections before Nginx is ready.
+            curl -fsS --retry 10 --retry-delay 1 --retry-all-errors "$base/" -o "$RUNNER_TEMP/index.html"
+            cmp dist/index.html "$RUNNER_TEMP/index.html"
+            for file in dist/assets/*; do
+              curl -fsS "$base/${file#dist/}" | cmp "$file" -
+            done
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/package.json")" = 404
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name == 'push' && github.event.created
         with:
