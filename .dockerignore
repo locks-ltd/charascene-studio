@@ -1,0 +1,18 @@
+# Only send build inputs. Keep this list in sync with .gcloudignore.
+**
+!Dockerfile
+!nginx.conf.template
+!package.json
+!package-lock.json
+!index.html
+!index.css
+!*.tsx
+!types.ts
+!translations.ts
+!publicTranslations.ts
+!tsconfig.json
+!vite.config.ts
+!tailwind.config.cjs
+!postcss.config.cjs
+!components/*.tsx
+!services/*.ts
