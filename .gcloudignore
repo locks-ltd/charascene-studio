@@ -1,0 +1,22 @@
+# Only upload build inputs. Keep this list in sync with .dockerignore.
+# Files excluded here are not available to Cloud Build.
+*
+!Dockerfile
+!nginx.conf.template
+!package.json
+!package-lock.json
+!index.html
+!index.css
+!*.tsx
+!types.ts
+!translations.ts
+!publicTranslations.ts
+!tsconfig.json
+!vite.config.ts
+!tailwind.config.cjs
+!postcss.config.cjs
+!components/
+!components/*.tsx
+!services/
+!services/*.ts
+!.dockerignore

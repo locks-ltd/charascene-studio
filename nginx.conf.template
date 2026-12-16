@@ -1,0 +1,10 @@
+server {
+    listen ${PORT};
+    server_name _;
+    root /srv/charascene;
+    index index.html;
+
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+}
